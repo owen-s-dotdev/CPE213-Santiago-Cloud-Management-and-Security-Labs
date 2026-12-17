@@ -1,0 +1,27 @@
+config: {}
+networks:
+- name: incusbr0
+  type: bridge
+  config:
+    ipv4.address: 10.10.10.1/24
+    ipv4.nat: "true"
+    ipv6.address: none
+
+storage_pools:
+- name: default
+  driver: btrfs
+  config:
+    size: 40GiB
+
+profiles:
+- name: default
+  description: Default profile - root disk and NIC on incusbr0
+  devices:
+    root:
+      path: /
+      pool: default
+      type: disk
+    eth0:
+      name: eth0
+      network: incusbr0
+      type: nic
